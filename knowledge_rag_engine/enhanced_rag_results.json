@@ -1,0 +1,305 @@
+{
+  "note": "Exploratory, partial reference labels; citation numbers and question marks are structural checks only. No automatic answer accuracy score. Each generation is independent.",
+  "db_sha256": "8d2b6cc968c1af668e776d287399bbb7ca07e66c554d2542c2aa3b227ff0572d",
+  "cases_sha256": "83230338fee7a192d06d3877963bacc3780d2511da3ff5428a20b1cf56661ce7",
+  "embedding_meta": {
+    "db_sha256": "8d2b6cc968c1af668e776d287399bbb7ca07e66c554d2542c2aa3b227ff0572d",
+    "model_sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+    "model_alias": "qwen3-embedding-0.6b-q8",
+    "format": "title-section-text-v1; last-token-pooling; l2; float32-le",
+    "dimension": 1024,
+    "count": 1979
+  },
+  "temperature": 0.1,
+  "max_tokens": 512,
+  "reference_char_budget": 4000,
+  "modes": [
+    "basic",
+    "hybrid",
+    "enhanced"
+  ],
+  "dry_run": false,
+  "results": [
+    {
+      "question": "사용자가 사내 Wi-Fi에 정상적으로 연결했지만 인터넷 및 사내 시스템에 접속할 수 없습니다. 가능한 장애 원인을 기술적으로 추론하고, 판단 근거와 함께 설명해 주세요. 또한 정확한 원인 파악을 위해 사용자에게 추가로 확인해야 할 사항을 하나만 질문해 주세요.",
+      "retrieval_ms": {
+        "bm25_ms": 5.309099999976752,
+        "dense_ms": 496.98870000065654,
+        "fusion_ms": 0.6435000004785252,
+        "selection_ms": 0.8619999998700223
+      },
+      "candidate_ids": [
+        "windows_8021x_51ccfb79fc5ad1c2_0007",
+        "dns_client_398e24da86408877_0002",
+        "eap_network_access_a59dfef389bf5a4a_0009",
+        "dns_client_398e24da86408877_0007",
+        "RFC826_6c7a93a4927086a6_0004",
+        "dns_client_398e24da86408877_0008",
+        "RFC8952_07a21e1f836d64f8_0012",
+        "dns_client_398e24da86408877_0003",
+        "windows_8021x_51ccfb79fc5ad1c2_0002",
+        "windows_8021x_51ccfb79fc5ad1c2_0003",
+        "RFC1122_d317756a57c49e09_0136",
+        "RFC8952_07a21e1f836d64f8_0039"
+      ],
+      "arms": {
+        "basic": {
+          "retrieved_ids": [
+            "windows_8021x_51ccfb79fc5ad1c2_0007",
+            "dns_client_398e24da86408877_0002",
+            "eap_network_access_a59dfef389bf5a4a_0009"
+          ],
+          "included_ids": [
+            "windows_8021x_51ccfb79fc5ad1c2_0007",
+            "dns_client_398e24da86408877_0002",
+            "eap_network_access_a59dfef389bf5a4a_0009"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0007",
+              "document": "windows_8021x",
+              "filename": "windows_8021x.md",
+              "relative_path": "Microsoft/windows_8021x.md",
+              "title": "802.1X authentication issues troubleshooting",
+              "section": "Advanced troubleshooting 802.1X authentication > Troubleshooting",
+              "category": "authentication",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+              "document_date": "02/12/2026",
+              "text": "The WLAN AutoConfig operational log lists information and error events based on conditions detected by or reported to the WLAN AutoConfig service. The operational log contains information about the wireless network adapter, the properties of the wireless connection profile, the specified network authentication, and, if connectivity problems occur, the reason for the failure. For wired network access, the Wired AutoConfig operational log is an equivalent one.\n\nOn the client side, go to *Event Viewer (Local)\\\\Applications and Services Logs\\\\Microsoft\\\\Windows\\\\WLAN-AutoConfig\\/Operational* for wireless issues. For wired network access issues, go to  *..\\\\Wired-AutoConfig\\/Operational*. See the following example:\n\nMost 802.1X authentication issues are because of problems with the certificate that's used for client or server authentication. Examples include invalid certificate, expiration, chain verification failure, and revocation check failure.\n\nFirst, validate the type of EAP method that's used:",
+              "score": 24.278
+            },
+            {
+              "chunk_id": "dns_client_398e24da86408877_0002",
+              "document": "dns_client",
+              "filename": "dns_client.md",
+              "relative_path": "Microsoft/dns_client.md",
+              "title": "Troubleshooting DNS clients",
+              "section": "Troubleshooting DNS clients > Check IP configuration",
+              "category": "dns",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+              "document_date": "8/8/2019",
+              "text": "1. Open a Command Prompt window as an administrator on the client computer.\n\n2. Run the following command:\n\n```cmd\n   ipconfig /all\n   ```\n\n3. Verify that the client has a valid IP address, subnet mask, and default gateway for the network to which it is attached and being used.\n\n4. Check the DNS servers that are listed in the output, and verify that the IP addresses listed are correct.\n\n5. Check the connection-specific DNS suffix in the output and verify that it is correct.\n\nIf the client does not have a valid TCP/IP configuration, use one of the following methods:\n\n* For dynamically configured clients, use the `ipconfig /renew` command to manually force the client to renew its IP address configuration with the DHCP server.\n\n* For statically configured clients, modify the client TCP/IP properties to use valid configuration settings or complete its DNS configuration for the network.",
+              "score": 19.775
+            },
+            {
+              "chunk_id": "eap_network_access_a59dfef389bf5a4a_0009",
+              "document": "eap_network_access",
+              "filename": "eap_network_access.md",
+              "relative_path": "Microsoft/eap_network_access.md",
+              "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+              "section": "Extensible Authentication Protocol (EAP) for network access > XML profiles for EAP",
+              "category": "authentication",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+              "document_date": "07/09/2025",
+              "text": "The profiles used for different connections types are XML files that contain the configuration options for that connection. Each different connection type follows a specific schema:\n\n- Wi-Fi (WLAN) profiles\n- Wired network (Ethernet) profiles\n- VPN profiles\n\nHowever, when configured to use EAP, each profile schema has a child element EapHostConfig element.\n\n- Wired/Wireless: `EapHostConfig` is a child element of the EAPConfig element. **MSM > security** (Wired/Wireless) **>** OneX **> EAPConfig**\n- VPN: `EapHostConfig` is a child element of **NativeProfile > Authentication > Eap > Configuration**\n\nThis configuration syntax is defined in the Group Policy: Wireless/Wired Protocol Extension specification.",
+              "score": 19.017
+            }
+          ],
+          "prompt_chars": 3810,
+          "answer": "사용자가 사내 Wi-Fi에 정상적으로 연결되었지만 인터넷 및 사내 시스템에 접속할 수 없는 것은 802.1X 인증 문제로 인해 발생할 수 있습니다. 이는 wireless network adapter, wireless connection profile, 또는 지정된 네트워크 인증에 문제가 있을 수 있습니다.\n\n추가 확인 사항으로, wireless network adapter의 인증 인증서가 올바르게 구성되어 있는지 확인하는 것이 중요합니다. 특히 인증서의 유효성, 만료일, 합병 검사 실패, 또는 검색 취소 실패 등의 문제가 있는지 확인해야 합니다.\n\n참고 자료: [1] 802.1X 인증 문제 해결\n[3] Extensible Authentication Protocol (EAP) for network access in Windows\n\n이러한 문제를 해결하기 위해서는 wireless network adapter의 인증 인증서를 검사하고, 문제가 없는지 확인해야 합니다.",
+          "generation_seconds": 29.60567709999941,
+          "error": null,
+          "dry_run": false,
+          "reference_metrics_at_3": {
+            "hit": 1,
+            "recall": 0.2,
+            "rr": 0.5
+          },
+          "citation_numbers": [
+            1,
+            3
+          ],
+          "out_of_range_citations": [],
+          "question_mark_count": 0
+        },
+        "hybrid": {
+          "retrieved_ids": [
+            "windows_8021x_51ccfb79fc5ad1c2_0007",
+            "dns_client_398e24da86408877_0007",
+            "dns_client_398e24da86408877_0008"
+          ],
+          "included_ids": [
+            "windows_8021x_51ccfb79fc5ad1c2_0007",
+            "dns_client_398e24da86408877_0007",
+            "dns_client_398e24da86408877_0008"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0007",
+              "document": "windows_8021x",
+              "filename": "windows_8021x.md",
+              "relative_path": "Microsoft/windows_8021x.md",
+              "title": "802.1X authentication issues troubleshooting",
+              "section": "Advanced troubleshooting 802.1X authentication > Troubleshooting",
+              "category": "authentication",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+              "document_date": "02/12/2026",
+              "text": "The WLAN AutoConfig operational log lists information and error events based on conditions detected by or reported to the WLAN AutoConfig service. The operational log contains information about the wireless network adapter, the properties of the wireless connection profile, the specified network authentication, and, if connectivity problems occur, the reason for the failure. For wired network access, the Wired AutoConfig operational log is an equivalent one.\n\nOn the client side, go to *Event Viewer (Local)\\\\Applications and Services Logs\\\\Microsoft\\\\Windows\\\\WLAN-AutoConfig\\/Operational* for wireless issues. For wired network access issues, go to  *..\\\\Wired-AutoConfig\\/Operational*. See the following example:\n\nMost 802.1X authentication issues are because of problems with the certificate that's used for client or server authentication. Examples include invalid certificate, expiration, chain verification failure, and revocation check failure.\n\nFirst, validate the type of EAP method that's used:",
+              "score": 0.031099324975891997,
+              "bm25_rank": 1,
+              "dense_rank": 8,
+              "bm25_score": 24.278,
+              "dense_score": 0.39861673,
+              "rrf_score": 0.031099324975891997
+            },
+            {
+              "chunk_id": "dns_client_398e24da86408877_0007",
+              "document": "dns_client",
+              "filename": "dns_client.md",
+              "relative_path": "Microsoft/dns_client.md",
+              "title": "Troubleshooting DNS clients",
+              "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the failing record",
+              "category": "dns",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+              "document_date": "8/8/2019",
+              "text": "```cmd\nnslookup <failed internal record>\n```\n\nFor example, if the failing record was **app1.corp.contoso.com**, run this command:\n\n```cmd\nnslookup app1.corp.contoso.com\n```",
+              "score": 0.030679156908665108,
+              "bm25_rank": 10,
+              "dense_rank": 1,
+              "bm25_score": 12.423,
+              "dense_score": 0.43594162,
+              "rrf_score": 0.030679156908665108
+            },
+            {
+              "chunk_id": "dns_client_398e24da86408877_0008",
+              "document": "dns_client",
+              "filename": "dns_client.md",
+              "relative_path": "Microsoft/dns_client.md",
+              "title": "Troubleshooting DNS clients",
+              "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test a public Internet address",
+              "category": "dns",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+              "document_date": "8/8/2019",
+              "text": "```cmd\nnslookup <external name>\n```\n\nFor example:\n```cmd\nnslookup bing.com\n```\n\nIf all four of these tests were successful, run `ipconfig /displaydns` and check the output for the name that failed. If you see \"Name does not exist\" under the failing name, a negative response was returned from a DNS server and was cached on the client.\n\nTo resolve the issue, clear the cache by running `ipconfig /flushdns`.",
+              "score": 0.029206349206349208,
+              "bm25_rank": 15,
+              "dense_rank": 3,
+              "bm25_score": 11.465,
+              "dense_score": 0.4086022,
+              "rrf_score": 0.029206349206349208
+            }
+          ],
+          "prompt_chars": 2810,
+          "answer": "사용자가 사내 Wi-Fi에 정상적으로 연결되었지만 인터넷 및 사내 시스템에 접속할 수 없는 현상은 여러 가지 기술적 원인이 있을 수 있습니다. 주요 원인 중 하나는 802.1X 인증 문제입니다. 이는 WLAN AutoConfig 로그에서 확인할 수 있습니다. 특히, WLAN AutoConfig 운영 로그의 *Event Viewer (Local)\\\\Applications and Services Logs\\\\Microsoft\\\\Windows\\\\WLAN-AutoConfig\\/Operational* 에서 확인할 수 있습니다.\n\n이 문제의 원인 중 하나는 인증서 문제가 있을 수 있습니다. 예를 들어, 인증서가 잘못된 형식, 만료된 인증서, 인증서 체인 검사 실패, 또는 검색 취소 실패 등이 있습니다. 이러한 문제를 확인하기 위해서는 WLAN AutoConfig 로그를 검토하고, 인증서 관련 오류를 확인해야 합니다.\n\n정확한 원인을 파악하기 위해 사용자에게 추가로 확인해야 할 사항은 다음과 같습니다:\n\n1. WLAN AutoConfig 로그에서 인증 문제가 발생한 후에도 인터넷 접근이 가능한지 확인하십시오. 이는 인증 문제가 외부 인터넷 접근에 영향을 미치지 않는지 여부를 판단하는 데 도움이 됩니다.",
+          "generation_seconds": 27.063302000000476,
+          "error": null,
+          "dry_run": false,
+          "reference_metrics_at_3": {
+            "hit": 0,
+            "recall": 0.0,
+            "rr": 0.0
+          },
+          "citation_numbers": [],
+          "out_of_range_citations": [],
+          "question_mark_count": 0
+        },
+        "enhanced": {
+          "retrieved_ids": [
+            "windows_8021x_51ccfb79fc5ad1c2_0007",
+            "dns_client_398e24da86408877_0002",
+            "dns_client_398e24da86408877_0007"
+          ],
+          "included_ids": [
+            "windows_8021x_51ccfb79fc5ad1c2_0007",
+            "dns_client_398e24da86408877_0002",
+            "dns_client_398e24da86408877_0007"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0007",
+              "document": "windows_8021x",
+              "filename": "windows_8021x.md",
+              "relative_path": "Microsoft/windows_8021x.md",
+              "title": "802.1X authentication issues troubleshooting",
+              "section": "Advanced troubleshooting 802.1X authentication > Troubleshooting",
+              "category": "authentication",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+              "document_date": "02/12/2026",
+              "text": "The WLAN AutoConfig operational log lists information and error events based on conditions detected by or reported to the WLAN AutoConfig service. The operational log contains information about the wireless network adapter, the properties of the wireless connection profile, the specified network authentication, and, if connectivity problems occur, the reason for the failure. For wired network access, the Wired AutoConfig operational log is an equivalent one.\n\nOn the client side, go to *Event Viewer (Local)\\\\Applications and Services Logs\\\\Microsoft\\\\Windows\\\\WLAN-AutoConfig\\/Operational* for wireless issues. For wired network access issues, go to  *..\\\\Wired-AutoConfig\\/Operational*. See the following example:\n\nMost 802.1X authentication issues are because of problems with the certificate that's used for client or server authentication. Examples include invalid certificate, expiration, chain verification failure, and revocation check failure.\n\nFirst, validate the type of EAP method that's used:",
+              "score": 24.278,
+              "bm25_rank": 1,
+              "dense_rank": 8,
+              "hybrid_rank": 1,
+              "rank_prior": 1.0,
+              "body_coverage": 0.41269841269841256,
+              "body_quality": 1.0,
+              "evidence_base_score": 0.8531746031746031,
+              "evidence_score": 0.8531746031746031
+            },
+            {
+              "chunk_id": "dns_client_398e24da86408877_0002",
+              "document": "dns_client",
+              "filename": "dns_client.md",
+              "relative_path": "Microsoft/dns_client.md",
+              "title": "Troubleshooting DNS clients",
+              "section": "Troubleshooting DNS clients > Check IP configuration",
+              "category": "dns",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+              "document_date": "8/8/2019",
+              "text": "1. Open a Command Prompt window as an administrator on the client computer.\n\n2. Run the following command:\n\n```cmd\n   ipconfig /all\n   ```\n\n3. Verify that the client has a valid IP address, subnet mask, and default gateway for the network to which it is attached and being used.\n\n4. Check the DNS servers that are listed in the output, and verify that the IP addresses listed are correct.\n\n5. Check the connection-specific DNS suffix in the output and verify that it is correct.\n\nIf the client does not have a valid TCP/IP configuration, use one of the following methods:\n\n* For dynamically configured clients, use the `ipconfig /renew` command to manually force the client to renew its IP address configuration with the DHCP server.\n\n* For statically configured clients, modify the client TCP/IP properties to use valid configuration settings or complete its DNS configuration for the network.",
+              "score": 19.775,
+              "bm25_rank": 2,
+              "dense_rank": 68,
+              "hybrid_rank": 9,
+              "rank_prior": 0.6309297535714575,
+              "body_coverage": 0.5502645502645501,
+              "body_quality": 1.0,
+              "evidence_base_score": 0.6476704773875849,
+              "evidence_score": 0.6361320158491234
+            },
+            {
+              "chunk_id": "dns_client_398e24da86408877_0007",
+              "document": "dns_client",
+              "filename": "dns_client.md",
+              "relative_path": "Microsoft/dns_client.md",
+              "title": "Troubleshooting DNS clients",
+              "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the failing record",
+              "category": "dns",
+              "language": "en",
+              "source_type": "Microsoft",
+              "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+              "document_date": "8/8/2019",
+              "text": "```cmd\nnslookup <failed internal record>\n```\n\nFor example, if the failing record was **app1.corp.contoso.com**, run this command:\n\n```cmd\nnslookup app1.corp.contoso.com\n```",
+              "score": 0.43594162,
+              "bm25_rank": 10,
+              "dense_rank": 1,
+              "hybrid_rank": 2,
+              "rank_prior": 0.85,
+              "body_coverage": 0.0,
+              "body_quality": 0.25,
+              "evidence_base_score": 0.5775,
+              "evidence_score": 0.57046875
+            }
+          ],
+          "prompt_chars": 3244,
+          "answer": null,
+          "generation_seconds": 38.04098160000012,
+          "error": "Model output reached max_tokens; shorten the request or adjust the output limit within the context budget.",
+          "dry_run": false,
+          "reference_metrics_at_3": {
+            "hit": 1,
+            "recall": 0.2,
+            "rr": 0.5
+          }
+        }
+      },
+      "id": "Q03"
+    }
+  ]
+}

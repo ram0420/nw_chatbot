@@ -1,0 +1,1485 @@
+{
+  "method": "Embedding + clean query",
+  "depth": 200,
+  "ks": [
+    3,
+    5,
+    10
+  ],
+  "note": "Partial reference labels; scores are not full-corpus relevance or answer accuracy. Timing measures search at requested depth, excluding index load.",
+  "summary": {
+    "questions": 12,
+    "mean_ms": 340.9993583330409,
+    "metrics": {
+      "3": {
+        "hit": 0.75,
+        "recall": 0.46111111111111114,
+        "rr": 0.6666666666666666
+      },
+      "5": {
+        "hit": 0.75,
+        "recall": 0.48194444444444445,
+        "rr": 0.6666666666666666
+      },
+      "10": {
+        "hit": 0.75,
+        "recall": 0.5652777777777778,
+        "rr": 0.6666666666666666
+      }
+    }
+  },
+  "groups": {
+    "additional": {
+      "questions": 6,
+      "mean_ms": 357.51109999910113,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 0.75,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 0.7916666666666666,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 0.9583333333333334,
+          "rr": 1.0
+        }
+      }
+    },
+    "previous": {
+      "questions": 6,
+      "mean_ms": 324.4876166669807,
+      "metrics": {
+        "3": {
+          "hit": 0.5,
+          "recall": 0.17222222222222222,
+          "rr": 0.3333333333333333
+        },
+        "5": {
+          "hit": 0.5,
+          "recall": 0.17222222222222222,
+          "rr": 0.3333333333333333
+        },
+        "10": {
+          "hit": 0.5,
+          "recall": 0.17222222222222222,
+          "rr": 0.3333333333333333
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "group": "previous",
+      "topic": "EAP-TLS definition",
+      "question": "안녕하세요. EAP-TLS가 무엇인지 한국어로 설명해 주세요.",
+      "elapsed_ms": 290.4908999989857,
+      "metrics": {
+        "3": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        },
+        "5": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        },
+        "10": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0002",
+          "reason": "인증서 기반 상호 인증 정의",
+          "sha256": "9cf921f2014850a78640114a0591050eca38c4bd90fbbc9fd7a732b4e54f80df",
+          "rank": 102
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0001",
+          "reason": "TLS handshake, 키 생성 및 적용 분야",
+          "sha256": "32e6cdd1608a16e6968cce3e9f88dbf980c937dfb9c6ad710e8cb0062050ab84",
+          "rank": 22
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0002",
+          "reason": "클라이언트와 서버 인증서 역할",
+          "sha256": "814c03a3dcc3f20c36d9e9ed19aa64ef602348bab36dddc31173a7d03ba181ac",
+          "rank": 94
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0058",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "3.  Detailed Description of the EAP-TLS Protocol",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-3",
+          "score": 0.78170332
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0002",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-1",
+          "score": 0.77661895
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0013",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.1.  Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.1",
+          "score": 0.77283038
+        },
+        {
+          "chunk_id": "RFC5216_0b866e8fc0d8d0a7_0014",
+          "title": "The EAP-TLS Authentication Protocol",
+          "section": "2.1.1.  Base Case",
+          "source": "https://www.rfc-editor.org/rfc/rfc5216.html#section-2.1.1",
+          "score": 0.76474881
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0014",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.1.  Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.1",
+          "score": 0.76362848
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0018",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.2.  Ticket Establishment",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.2",
+          "score": 0.76157201
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0032",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.4.  Termination",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.4",
+          "score": 0.76126871
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0026",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.3.  Resumption",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.3",
+          "score": 0.76100691
+        },
+        {
+          "chunk_id": "RFC5216_0b866e8fc0d8d0a7_0029",
+          "title": "The EAP-TLS Authentication Protocol",
+          "section": "2.1.4.  Privacy",
+          "source": "https://www.rfc-editor.org/rfc/rfc5216.html#section-2.1.4",
+          "score": 0.76022789
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0019",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.2.  Ticket Establishment",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.2",
+          "score": 0.76021421
+        }
+      ],
+      "search_query": "EAP-TLS가 무엇인지 설명해 주세요."
+    },
+    {
+      "id": "Q02",
+      "group": "previous",
+      "topic": "Certificate / 802.1X",
+      "question": "당신은 네트워크 장애진단 전문가입니다. 사용자가 EAP-TLS 인증서를 다운로드하고 설치했는데 Wi-Fi에 연결되지 않습니다. 가능한 원인을 추론하고 사용자에게 추가로 확인해야 할 사항을 하나 질문해 주세요.",
+      "elapsed_ms": 291.33790000196313,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 0.2,
+          "rr": 0.5
+        },
+        "5": {
+          "hit": 1,
+          "recall": 0.2,
+          "rr": 0.5
+        },
+        "10": {
+          "hit": 1,
+          "recall": 0.2,
+          "rr": 0.5
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0007",
+          "reason": "인증 실패 및 인증서 유효성, 체인, 폐기",
+          "sha256": "5edfae69617bfcd55845262158b12296296ebe08ad1501a9326ea903e1e244b3",
+          "rank": null
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0002",
+          "reason": "서버/클라이언트 EKU",
+          "sha256": "814c03a3dcc3f20c36d9e9ed19aa64ef602348bab36dddc31173a7d03ba181ac",
+          "rank": 19
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0018",
+          "reason": "인증서 저장소 및 선택",
+          "sha256": "8a3ea6fb894262dc81e4b34830f6ec269cc35aa7a66ef7f1f7fbc94adb765619",
+          "rank": 2
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0005",
+          "reason": "클라이언트 인증서 요구 사항",
+          "sha256": "ccd8d87401fe7b0af696ef341cba9a87fc0d9d68465a5ba886e70c7e2a6eb2f4",
+          "rank": 70
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0008",
+          "reason": "서버 이름 및 EKU 검증",
+          "sha256": "dfe76b5c3009b8c37284cfb41491c4e8bbb7c50b9e96001d4c37f3bb3331a80c",
+          "rank": 29
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0035",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.4.  Termination",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.4",
+          "score": 0.66445891
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0018",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.65791131
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0001",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-1",
+          "score": 0.65663509
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0033",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.4.  Termination",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.4",
+          "score": 0.6559029
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0019",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.2.  Ticket Establishment",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.2",
+          "score": 0.65275078
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0010",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.1.  Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.1",
+          "score": 0.65133883
+        },
+        {
+          "chunk_id": "RFC5216_0b866e8fc0d8d0a7_0002",
+          "title": "The EAP-TLS Authentication Protocol",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc5216.html#section-1",
+          "score": 0.64877239
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0038",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.5.  No Peer Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.5",
+          "score": 0.64482553
+        },
+        {
+          "chunk_id": "RFC9191_865e1d91f8f051df_0006",
+          "title": "Handling Large Certificates and Long Certificate Chains in TLS-Based EAP Methods",
+          "section": "2.  Terminology",
+          "source": "https://www.rfc-editor.org/rfc/rfc9191.html#section-2",
+          "score": 0.64300233
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0033",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > EAP-TTLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.63930824
+        }
+      ],
+      "search_query": "사용자가 EAP-TLS 인증서를 다운로드하고 설치했는데 Wi-Fi에 연결되지 않습니다."
+    },
+    {
+      "id": "Q03",
+      "group": "previous",
+      "topic": "Post-connection connectivity",
+      "question": "사용자가 사내 Wi-Fi에 정상적으로 연결했지만 인터넷 및 사내 시스템에 접속할 수 없습니다. 가능한 장애 원인을 기술적으로 추론하고, 판단 근거와 함께 설명해 주세요. 또한 정확한 원인 파악을 위해 사용자에게 추가로 확인해야 할 사항을 하나만 질문해 주세요.",
+      "elapsed_ms": 365.93919999722857,
+      "metrics": {
+        "3": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        },
+        "5": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        },
+        "10": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "dns_client_398e24da86408877_0002",
+          "reason": "IP, subnet, gateway, DNS 및 DHCP 갱신",
+          "sha256": "d5d961b06e2d3e2a452632e0a8cd43db55bef73046a80717ec2719ac976e1b90",
+          "rank": 21
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0001",
+          "reason": "IPv4 link-local 주소",
+          "sha256": "fc71a2bfa9cdfe9104b6e3658f9031e1fcfd4d86697a25ede1b45b260f8a5971",
+          "rank": 40
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0003",
+          "reason": "DNS 서버 도달성과 ICMP 제한",
+          "sha256": "1eebe1fa036fcf3dfb91800a1c20265ba5b23253ea522e1a0a38f9ece9630aad",
+          "rank": 36
+        },
+        {
+          "chunk_id": "dhcp_client_bd10df944cbb7714_0002",
+          "reason": "DHCP client 점검",
+          "sha256": "7cf8551556af45611377f3f580260ef80350df8104a2cf44ccfc970377e82646",
+          "rank": 154
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0004",
+          "reason": "DNS 질의 테스트",
+          "sha256": "6ba7112452a9bec9b44e3b15e396c2215e7cc84e25cb75915cc6015b58a52587",
+          "rank": null
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "dns_client_398e24da86408877_0007",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the failing record",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.4170468
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0008",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test a public Internet address",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.39923255
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0012",
+          "title": "Captive Portal Architecture",
+          "section": "2.1.  User Equipment",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-2.1",
+          "score": 0.39740429
+        },
+        {
+          "chunk_id": "RFC1122_d317756a57c49e09_0011",
+          "title": "Requirements for Internet Hosts - Communication Layers",
+          "section": "1.1.2  Architectural Assumptions",
+          "source": "https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.2",
+          "score": 0.39501731
+        },
+        {
+          "chunk_id": "RFC1122_d317756a57c49e09_0159",
+          "title": "Requirements for Internet Hosts - Communication Layers",
+          "section": "3.3.4.2  Multihoming Requirements",
+          "source": "https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.4.2",
+          "score": 0.39089835
+        },
+        {
+          "chunk_id": "RFC826_6c7a93a4927086a6_0004",
+          "title": "An Ethernet Address Resolution Protocol (ARP)",
+          "section": "The Problem:",
+          "source": "https://www.rfc-editor.org/rfc/rfc826.html",
+          "score": 0.390519
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0058",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "3.3.  Interaction with Hosts with Routable Addresses",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-3.3",
+          "score": 0.38718436
+        },
+        {
+          "chunk_id": "RFC1122_d317756a57c49e09_0059",
+          "title": "Requirements for Internet Hosts - Communication Layers",
+          "section": "2.3.3  Ethernet and IEEE 802 Encapsulation",
+          "source": "https://www.rfc-editor.org/rfc/rfc1122.html#section-2.3.3",
+          "score": 0.38531824
+        },
+        {
+          "chunk_id": "RFC2865_c0fe3900ff857e28_0130",
+          "title": "Remote Authentication Dial In User Service (RADIUS)",
+          "section": "5.41.  NAS-Port-Type",
+          "source": "https://www.rfc-editor.org/rfc/rfc2865.html#section-5.41",
+          "score": 0.38502495
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0061",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "3.4.  Unintentional Autoimmune Response",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-3.4",
+          "score": 0.38419475
+        }
+      ],
+      "search_query": "사용자가 사내 Wi-Fi에 정상적으로 연결했지만 인터넷 및 사내 시스템에 접속할 수 없습니다."
+    },
+    {
+      "id": "Q04",
+      "group": "previous",
+      "topic": "EAP methods",
+      "question": "PEAP와 EAP-TLS의 차이에 대해 설명해줘.",
+      "elapsed_ms": 324.7419000035734,
+      "metrics": {
+        "3": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        },
+        "5": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        },
+        "10": {
+          "hit": 0,
+          "recall": 0.0,
+          "rr": 0.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0002",
+          "reason": "EAP-TLS 상호 인증",
+          "sha256": "9cf921f2014850a78640114a0591050eca38c4bd90fbbc9fd7a732b4e54f80df",
+          "rank": 35
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0003",
+          "reason": "PEAP TLS tunnel 및 내부 인증",
+          "sha256": "860312bcccedd965a380ae771048ede21741c226ae72468fba79d02ddafef8b0",
+          "rank": 96
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0002",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-1",
+          "score": 0.77251081
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0038",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.5.  No Peer Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.5",
+          "score": 0.75825395
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0006",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "1.1.  Requirements and Terminology",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-1.1",
+          "score": 0.74659473
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0037",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.5.  No Peer Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.5",
+          "score": 0.74617692
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0013",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.1.  Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.1",
+          "score": 0.73509122
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0069",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "5.6.  Authorization",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-5.6",
+          "score": 0.7306441
+        },
+        {
+          "chunk_id": "RFC5216_0b866e8fc0d8d0a7_0030",
+          "title": "The EAP-TLS Authentication Protocol",
+          "section": "2.1.4.  Privacy",
+          "source": "https://www.rfc-editor.org/rfc/rfc5216.html#section-2.1.4",
+          "score": 0.73009412
+        },
+        {
+          "chunk_id": "RFC5216_0b866e8fc0d8d0a7_0013",
+          "title": "The EAP-TLS Authentication Protocol",
+          "section": "2.1.1.  Base Case",
+          "source": "https://www.rfc-editor.org/rfc/rfc5216.html#section-2.1.1",
+          "score": 0.72498008
+        },
+        {
+          "chunk_id": "RFC9190_a47cdff4e21114fd_0036",
+          "title": "EAP-TLS 1.3: Using EAP with TLS 1.3",
+          "section": "2.1.5.  No Peer Authentication",
+          "source": "https://www.rfc-editor.org/rfc/rfc9190.html#section-2.1.5",
+          "score": 0.72482417
+        },
+        {
+          "chunk_id": "RFC5216_0b866e8fc0d8d0a7_0029",
+          "title": "The EAP-TLS Authentication Protocol",
+          "section": "2.1.4.  Privacy",
+          "source": "https://www.rfc-editor.org/rfc/rfc5216.html#section-2.1.4",
+          "score": 0.72359644
+        }
+      ],
+      "search_query": "PEAP와 EAP-TLS의 차이에 대해 설명해줘."
+    },
+    {
+      "id": "Q05",
+      "group": "previous",
+      "topic": "IPv4 link-local",
+      "question": "IP 주소가 169.254.10.25로 설정되어 있습니다.",
+      "elapsed_ms": 371.28649999795016,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0001",
+          "reason": "169.254/16 자동 구성",
+          "sha256": "fc71a2bfa9cdfe9104b6e3658f9031e1fcfd4d86697a25ede1b45b260f8a5971",
+          "rank": 1
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0045",
+          "reason": "link-local 패킷 라우터 전달 금지",
+          "sha256": "dd7d9b8297de3a58094bb82177deb183dbb5afc96115ab08a3f5af4dcf1373ef",
+          "rank": 12
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0002",
+          "reason": "정상 IP 설정 확인 및 DHCP 갱신",
+          "sha256": "d5d961b06e2d3e2a452632e0a8cd43db55bef73046a80717ec2719ac976e1b90",
+          "rank": 60
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0001",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-1",
+          "score": 0.64676168
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0015",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "1.6.  Alternate Use Prohibition",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-1.6",
+          "score": 0.63836505
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0024",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "2.1.  Link-Local Address Selection",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-2.1",
+          "score": 0.63579141
+        },
+        {
+          "chunk_id": "RFC2865_c0fe3900ff857e28_0078",
+          "title": "Remote Authentication Dial In User Service (RADIUS)",
+          "section": "5.8.  Framed-IP-Address",
+          "source": "https://www.rfc-editor.org/rfc/rfc2865.html#section-5.8",
+          "score": 0.62787566
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0042",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "2.6.2.  Forwarding Rules",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-2.6.2",
+          "score": 0.60613402
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0016",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "1.6.  Alternate Use Prohibition",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-1.6",
+          "score": 0.60607782
+        },
+        {
+          "chunk_id": "RFC2865_c0fe3900ff857e28_0086",
+          "title": "Remote Authentication Dial In User Service (RADIUS)",
+          "section": "5.14.  Login-IP-Host",
+          "source": "https://www.rfc-editor.org/rfc/rfc2865.html#section-5.14",
+          "score": 0.58956982
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0014",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "1.5.  Autoconfiguration Issues",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-1.5",
+          "score": 0.58945637
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0116",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "4.4.3 Initialization with an externally assigned network address",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.3",
+          "score": 0.5775327
+        },
+        {
+          "chunk_id": "RFC3927_9ef150f0f9e9bdd5_0046",
+          "title": "Dynamic Configuration of IPv4 Link-Local Addresses",
+          "section": "2.8.  Link-Local Packets are Local",
+          "source": "https://www.rfc-editor.org/rfc/rfc3927.html#section-2.8",
+          "score": 0.57236849
+        }
+      ],
+      "search_query": "IP 주소가 169.254.10.25로 설정되어 있습니다."
+    },
+    {
+      "id": "Q06",
+      "group": "previous",
+      "topic": "Certificate time",
+      "question": "인증서 유효기간과 시스템 시간의 관계",
+      "elapsed_ms": 303.1293000021833,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5
+        },
+        "5": {
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5
+        },
+        "10": {
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0054",
+          "reason": "notBefore 및 notAfter",
+          "sha256": "3620e4428f99f3dfa402854fc55938b16c53d012fab72416a826bf99a7effc58",
+          "rank": 2
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0223",
+          "reason": "현재 시간이 인증서 유효기간에 포함되어야 함",
+          "sha256": "3eb876eae6453a0cf7cfab75c02327ec4f0ae4a99b04c2cbd1a8abd65305a34b",
+          "rank": 20
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0198",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "5.3.2.  Invalidity Date",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-5.3.2",
+          "score": 0.59777961
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0054",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "4.1.2.5.  Validity",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5",
+          "score": 0.58976999
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0166",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "5.1.2.5.  Next Update",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-5.1.2.5",
+          "score": 0.57828477
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0164",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "5.1.2.4.  This Update",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-5.1.2.4",
+          "score": 0.5549817
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0055",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "4.1.2.5.  Validity",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5",
+          "score": 0.55418057
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0204",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "6.1.  Basic Path Validation",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-6.1",
+          "score": 0.53501494
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0028",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "3.3.  Revocation",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-3.3",
+          "score": 0.51994597
+        },
+        {
+          "chunk_id": "RFC1122_d317756a57c49e09_0108",
+          "title": "Requirements for Internet Hosts - Communication Layers",
+          "section": "3.2.2.8  Timestamp and Timestamp Reply: RFC-792",
+          "source": "https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.2.8",
+          "score": 0.51609252
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0181",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "5.2.4.  Delta CRL Indicator",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-5.2.4",
+          "score": 0.51287088
+        },
+        {
+          "chunk_id": "RFC5280_9d1661f0eb58ccd6_0165",
+          "title": "Internet X.509 PKI Certificate and CRL Profile",
+          "section": "5.1.2.5.  Next Update",
+          "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-5.1.2.5",
+          "score": 0.50866667
+        }
+      ],
+      "search_query": "인증서 유효기간과 시스템 시간의 관계"
+    },
+    {
+      "id": "Q07",
+      "group": "additional",
+      "topic": "DHCP definition",
+      "question": "PC가 IP를 자동으로 받는다고 하는데 DHCP는 어떤 역할을 하나요?",
+      "elapsed_ms": 320.23320000007516,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0001",
+          "reason": "주소 할당 및 설정 전달",
+          "sha256": "b8278f50131b74437995a6224749afe6e7c532bc6d2ba6b81bdd2beebd75131c",
+          "rank": 3
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0003",
+          "reason": "자동/동적/수동 할당",
+          "sha256": "06c2a5d4a7d12396515608108f71d9a346f09b75b289c9680c18d8acb54a925a",
+          "rank": 1
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0003",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "1. Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-1",
+          "score": 0.63412299
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0002",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "1. Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-1",
+          "score": 0.60143298
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0001",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "1. Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-1",
+          "score": 0.58496498
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0013",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "1.5 Terminology",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-1.5",
+          "score": 0.5813279
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0018",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "2. Protocol Summary",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-2",
+          "score": 0.58025451
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0109",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "4.4.1 Initialization and allocation of network address",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.1",
+          "score": 0.57450366
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0108",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "4.4.1 Initialization and allocation of network address",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.1",
+          "score": 0.57131561
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0027",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "2. Protocol Summary",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-2",
+          "score": 0.56967921
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0025",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "2. Protocol Summary",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-2",
+          "score": 0.5692856
+        },
+        {
+          "chunk_id": "RFC2131_afc5a944f1c5accf_0014",
+          "title": "Dynamic Host Configuration Protocol (DHCP)",
+          "section": "1.6 Design goals",
+          "source": "https://www.rfc-editor.org/rfc/rfc2131.html#section-1.6",
+          "score": 0.5684345
+        }
+      ],
+      "search_query": "PC가 IP를 자동으로 받는다고 하는데 DHCP는 어떤 역할을 하나요?"
+    },
+    {
+      "id": "Q08",
+      "group": "additional",
+      "topic": "DNS diagnostics",
+      "question": "IP 주소로는 통신되는데 도메인 이름으로 접속이 안 됩니다. DNS 확인 방법이 있나요?",
+      "elapsed_ms": 334.62519999739015,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 0.25,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "dns_client_398e24da86408877_0002",
+          "reason": "DNS 서버와 suffix 확인",
+          "sha256": "d5d961b06e2d3e2a452632e0a8cd43db55bef73046a80717ec2719ac976e1b90",
+          "rank": 6
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0004",
+          "reason": "nslookup 및 캐시를 사용하지 않는 질의",
+          "sha256": "6ba7112452a9bec9b44e3b15e396c2215e7cc84e25cb75915cc6015b58a52587",
+          "rank": 7
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0005",
+          "reason": "짧은 이름과 FQDN 비교",
+          "sha256": "fda32c8200091dd2771f842c8350ef3cd480e513c0d2de7dfb9cfd1b2dc72b31",
+          "rank": 4
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0007",
+          "reason": "실패한 내부 레코드 질의",
+          "sha256": "177f865bcf3d3d65a593c11d66be6c46b2be5e268aa580feba32a0b261c96a4a",
+          "rank": 1
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "dns_client_398e24da86408877_0007",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the failing record",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.62847439
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0008",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test a public Internet address",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.62768467
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0006",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the DNS server",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.61399838
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0005",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test a client",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.61319467
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0003",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > Ping test",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.61046774
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0002",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check IP configuration",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.56245189
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0004",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.55804643
+        },
+        {
+          "chunk_id": "RFC1035_2f6be0699cc73606_0106",
+          "title": "Domain Names - Implementation and Specification (DNS)",
+          "section": "6.4.2. Inverse query and response example          The overall structure",
+          "source": "https://www.rfc-editor.org/rfc/rfc1035.html#section-6.4.2",
+          "score": 0.53420551
+        },
+        {
+          "chunk_id": "RFC1034_613aba8a06a21c72_0133",
+          "title": "Domain Names - Concepts and Facilities (DNS)",
+          "section": "6.3.2. Get the host name for address 26.6.0.65",
+          "source": "https://www.rfc-editor.org/rfc/rfc1034.html#section-6.3.2",
+          "score": 0.52585606
+        },
+        {
+          "chunk_id": "RFC1034_613aba8a06a21c72_0122",
+          "title": "Domain Names - Concepts and Facilities (DNS)",
+          "section": "6.2.7. QNAME=USC-ISIC.ARPA, QTYPE=A",
+          "source": "https://www.rfc-editor.org/rfc/rfc1034.html#section-6.2.7",
+          "score": 0.52215624
+        }
+      ],
+      "search_query": "IP 주소로는 통신되는데 도메인 이름으로 접속이 안 됩니다. DNS 확인 방법이 있나요?"
+    },
+    {
+      "id": "Q09",
+      "group": "additional",
+      "topic": "NPS event",
+      "question": "Windows NPS 이벤트 로그에 6273 오류가 보입니다. 어떤 정보를 확인해야 하나요?",
+      "elapsed_ms": 348.82010000001173,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0006",
+          "reason": "6273 거부, 6272 성공, Reason Code",
+          "sha256": "68cc4d351c882fa89ed891ec8e3f1b81c613a0695401aaee70718abaf589384c",
+          "rank": 1
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0006",
+          "title": "802.1X authentication issues troubleshooting",
+          "section": "Advanced troubleshooting 802.1X authentication > Troubleshooting",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+          "score": 0.66301063
+        },
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0010",
+          "title": "802.1X authentication issues troubleshooting",
+          "section": "Advanced troubleshooting 802.1X authentication > Audit policy",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+          "score": 0.54383118
+        },
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0009",
+          "title": "802.1X authentication issues troubleshooting",
+          "section": "Advanced troubleshooting 802.1X authentication > Troubleshooting",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+          "score": 0.47151946
+        },
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0008",
+          "title": "802.1X authentication issues troubleshooting",
+          "section": "Advanced troubleshooting 802.1X authentication > Troubleshooting",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+          "score": 0.45998803
+        },
+        {
+          "chunk_id": "RFC1122_d317756a57c49e09_0028",
+          "title": "Requirements for Internet Hosts - Communication Layers",
+          "section": "1.2.3  Error Logging",
+          "source": "https://www.rfc-editor.org/rfc/rfc1122.html#section-1.2.3",
+          "score": 0.41937377
+        },
+        {
+          "chunk_id": "windows_8021x_51ccfb79fc5ad1c2_0003",
+          "title": "802.1X authentication issues troubleshooting",
+          "section": "Advanced troubleshooting 802.1X authentication > Scenarios",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/802-1x-authentication-issues-troubleshooting",
+          "score": 0.41703289
+        },
+        {
+          "chunk_id": "dhcp_client_bd10df944cbb7714_0003",
+          "title": "Troubleshoot problems on the DHCP client",
+          "section": "Troubleshoot problems on the DHCP client > Event logs",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-problems-dhcp-client",
+          "score": 0.41466271
+        },
+        {
+          "chunk_id": "RFC1122_d317756a57c49e09_0027",
+          "title": "Requirements for Internet Hosts - Communication Layers",
+          "section": "1.2.3  Error Logging",
+          "source": "https://www.rfc-editor.org/rfc/rfc1122.html#section-1.2.3",
+          "score": 0.41280367
+        },
+        {
+          "chunk_id": "RFC3748_a0e9f8cea63217b3_0074",
+          "title": "Extensible Authentication Protocol (EAP)",
+          "section": "5.2.  Notification",
+          "source": "https://www.rfc-editor.org/rfc/rfc3748.html#section-5.2",
+          "score": 0.40612361
+        },
+        {
+          "chunk_id": "eap_windows11_changes_78d2c9cfdfc1cd14_0009",
+          "title": "EAP - What's changed in Windows 11",
+          "section": "EAP - What's changed in Windows 11 > TLS 1.3 > Known issues with TLS 1.3 and Windows 11",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/windows-11-changes",
+          "score": 0.40568072
+        }
+      ],
+      "search_query": "Windows NPS 이벤트 로그에 6273 오류가 보입니다. 어떤 정보를 확인해야 하나요?"
+    },
+    {
+      "id": "Q10",
+      "group": "additional",
+      "topic": "Certificate selection",
+      "question": "EAP-TLS에서 사용자 인증서가 설치되어 있는데 선택 목록에 나타나지 않아요.",
+      "elapsed_ms": 340.3942000004463,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 0.25,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 0.25,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 0.75,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0018",
+          "reason": "Current User / Local Computer 및 선택 방식",
+          "sha256": "8a3ea6fb894262dc81e4b34830f6ec269cc35aa7a66ef7f1f7fbc94adb765619",
+          "rank": 1
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0019",
+          "reason": "발급자와 EKU 필터",
+          "sha256": "dfd6b31e8d62ad01db81d975b0d63a8dc5e4e1bf2785e0d7dc95b6df55417890",
+          "rank": 7
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0006",
+          "reason": "선택 목록에서 제외되는 인증서 유형",
+          "sha256": "657568f559a7d4794ff641c3e52baf9afc99c50d87273a714c209f2aef092a57",
+          "rank": 6
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0005",
+          "reason": "클라이언트 인증서 요구 사항",
+          "sha256": "ccd8d87401fe7b0af696ef341cba9a87fc0d9d68465a5ba886e70c7e2a6eb2f4",
+          "rank": 13
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0018",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.69341724
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0044",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > Server validation user prompt > EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.67831423
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0024",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.66888601
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0002",
+          "title": "Certificate requirements when you use EAP-TLS",
+          "section": "Certificate requirements when you use EAP-TLS or PEAP with EAP-TLS > Summary",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap",
+          "score": 0.66171973
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0048",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > Server validation user prompt > EAP-TTLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.65928618
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0006",
+          "title": "Certificate requirements when you use EAP-TLS",
+          "section": "Certificate requirements when you use EAP-TLS or PEAP with EAP-TLS > Client certificate requirements",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap",
+          "score": 0.6563231
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0019",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.65422595
+        },
+        {
+          "chunk_id": "eap_network_access_a59dfef389bf5a4a_0022",
+          "title": "Extensible Authentication Protocol (EAP) for network access in Windows",
+          "section": "Extensible Authentication Protocol (EAP) for network access > Authentication method configuration settings > EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "score": 0.64796614
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0008",
+          "title": "Certificate requirements when you use EAP-TLS",
+          "section": "Certificate requirements when you use EAP-TLS or PEAP with EAP-TLS > Server certificate requirements",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap",
+          "score": 0.6479176
+        },
+        {
+          "chunk_id": "certificate_requirements_f5bbf13b8ccffbec_0001",
+          "title": "Certificate requirements when you use EAP-TLS",
+          "section": "Certificate requirements when you use EAP-TLS or PEAP with EAP-TLS",
+          "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap",
+          "score": 0.64627193
+        }
+      ],
+      "search_query": "EAP-TLS에서 사용자 인증서가 설치되어 있는데 선택 목록에 나타나지 않아요."
+    },
+    {
+      "id": "Q11",
+      "group": "additional",
+      "topic": "Captive portal",
+      "question": "무선에 붙었는데 브라우저에서 먼저 로그인해야 인터넷이 된다고 합니다. Captive Portal이 무엇인가요?",
+      "elapsed_ms": 401.24379999906523,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0001",
+          "reason": "접근 제한과 브라우저 요구 사항",
+          "sha256": "e1ba38c8d8e8aa6e62aabe07e2fb3686cab44ff2cea68eff65e338b654fb6eba",
+          "rank": 1
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0005",
+          "reason": "Captive Portal API URI 및 상태 확인",
+          "sha256": "e37b7517534d95f072139031e23e9d62bb7ee8bf161ecbe31ede96ef57577485",
+          "rank": 3
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0001",
+          "title": "Captive Portal Architecture",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1",
+          "score": 0.69758276
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0046",
+          "title": "Captive Portal Architecture",
+          "section": "4.1.  Initial Connection",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-4.1",
+          "score": 0.68860355
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0005",
+          "title": "Captive Portal Architecture",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1",
+          "score": 0.68564316
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0006",
+          "title": "Captive Portal Architecture",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1",
+          "score": 0.67806483
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0009",
+          "title": "Captive Portal Architecture",
+          "section": "1.2.  Terminology",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1.2",
+          "score": 0.67496541
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0008",
+          "title": "Captive Portal Architecture",
+          "section": "1.2.  Terminology",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1.2",
+          "score": 0.67261279
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0018",
+          "title": "Captive Portal Architecture",
+          "section": "2.3.  Captive Portal API Server",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-2.3",
+          "score": 0.66201101
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0003",
+          "title": "Captive Portal Architecture",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1",
+          "score": 0.64774402
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0002",
+          "title": "Captive Portal Architecture",
+          "section": "1.  Introduction",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-1",
+          "score": 0.64368935
+        },
+        {
+          "chunk_id": "RFC8952_07a21e1f836d64f8_0026",
+          "title": "Captive Portal Architecture",
+          "section": "2.6.  Component Diagram",
+          "source": "https://www.rfc-editor.org/rfc/rfc8952.html#section-2.6",
+          "score": 0.64105707
+        }
+      ],
+      "search_query": "무선에 붙었는데 브라우저에서 먼저 로그인해야 인터넷이 된다고 합니다. Captive Portal이 무엇인가요?"
+    },
+    {
+      "id": "Q12",
+      "group": "additional",
+      "topic": "ICMP / DNS connectivity",
+      "question": "DNS 서버 IP로 ping을 했는데 응답이 없습니다. 이것만으로 DNS 서버 장애라고 확정할 수 있나요?",
+      "elapsed_ms": 399.75009999761824,
+      "metrics": {
+        "3": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "5": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        },
+        "10": {
+          "hit": 1,
+          "recall": 1.0,
+          "rr": 1.0
+        }
+      },
+      "reference_ranks": [
+        {
+          "chunk_id": "dns_client_398e24da86408877_0003",
+          "reason": "DNS 서버 도달성 및 ICMP 방화벽 제한",
+          "sha256": "1eebe1fa036fcf3dfb91800a1c20265ba5b23253ea522e1a0a38f9ece9630aad",
+          "rank": 1
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0004",
+          "reason": "DNS 질의 테스트",
+          "sha256": "6ba7112452a9bec9b44e3b15e396c2215e7cc84e25cb75915cc6015b58a52587",
+          "rank": 2
+        }
+      ],
+      "top_results": [
+        {
+          "chunk_id": "dns_client_398e24da86408877_0003",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > Ping test",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.71871618
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0004",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.64251236
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0007",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the failing record",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.62104201
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0008",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test a public Internet address",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.61050487
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0006",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test the DNS server",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.6095454
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0005",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check network connection > DNS query tests > Test a client",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.57565453
+        },
+        {
+          "chunk_id": "dns_client_398e24da86408877_0002",
+          "title": "Troubleshooting DNS clients",
+          "section": "Troubleshooting DNS clients > Check IP configuration",
+          "source": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+          "score": 0.54468462
+        },
+        {
+          "chunk_id": "RFC1035_2f6be0699cc73606_0108",
+          "title": "Domain Names - Implementation and Specification (DNS)",
+          "section": "6.4.2. Inverse query and response example          The overall structure",
+          "source": "https://www.rfc-editor.org/rfc/rfc1035.html#section-6.4.2",
+          "score": 0.53992905
+        },
+        {
+          "chunk_id": "RFC1035_2f6be0699cc73606_0009",
+          "title": "Domain Names - Implementation and Specification (DNS)",
+          "section": "2.2. Common configurations",
+          "source": "https://www.rfc-editor.org/rfc/rfc1035.html#section-2.2",
+          "score": 0.52632019
+        },
+        {
+          "chunk_id": "RFC1035_2f6be0699cc73606_0102",
+          "title": "Domain Names - Implementation and Specification (DNS)",
+          "section": "6.4. Inverse queries (Optional)",
+          "source": "https://www.rfc-editor.org/rfc/rfc1035.html#section-6.4",
+          "score": 0.52441243
+        }
+      ],
+      "search_query": "DNS 서버 IP로 ping을 했는데 응답이 없습니다. 이것만으로 DNS 서버 장애라고 확정할 수 있나요?"
+    }
+  ],
+  "db_sha256": "8d2b6cc968c1af668e776d287399bbb7ca07e66c554d2542c2aa3b227ff0572d",
+  "cases_sha256": "83230338fee7a192d06d3877963bacc3780d2511da3ff5428a20b1cf56661ce7",
+  "db_chunks": 1979,
+  "model_sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+  "query_instruction": "Given a network support question, retrieve technical passages that help answer it or diagnose the reported symptom.",
+  "document_format": "title-section-text-v1; last-token-pooling; l2; float32-le",
+  "index_load_ms": 770.0102999951923,
+  "mode": "dense-clean",
+  "candidate_depth": 200,
+  "rrf_c": null
+}
