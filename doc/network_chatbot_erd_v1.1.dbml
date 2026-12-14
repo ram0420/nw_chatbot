@@ -1,0 +1,177 @@
+Project network_chatbot {
+  database_type: 'PostgreSQL'
+  Note: 'ERD v1.1 - MVP, 27 functional requirements. Knowledge DB remains external.'
+}
+
+// 1. 사용자 및 관리자
+Table users {
+  user_id uuid [pk, not null, default: `gen_random_uuid()`]
+  role varchar(20) [not null, default: 'user', note: 'user / admin']
+  identity_type varchar(20) [not null, default: 'guest', note: 'guest / employee']
+  auth_subject varchar(255) [unique, note: '사내 인증 식별값. 임시 사용자는 NULL 가능']
+  created_at timestamptz [not null, default: `now()`]
+}
+
+// 2. 채팅 세션
+Table chat_sessions {
+  session_id uuid [pk, not null, default: `gen_random_uuid()`]
+  user_id uuid [not null]
+  entry_type varchar(30) [not null, note: 'wifi_setup / troubleshooting / free_text']
+  inquiry_type varchar(30) [note: 'wifi_setup / general_question / troubleshooting']
+  os varchar(30) [note: 'windows / macos / other / unknown']
+  status varchar(20) [not null, default: 'active', note: 'active / closed']
+  resolution_status varchar(20) [not null, default: 'pending', note: 'pending / resolved / unresolved / unknown / not_applicable']
+  fault_category varchar(100)
+  guide_state_json jsonb [note: '사용자 보고 기반 Wi-Fi 연결 안내 단계']
+  pending_question_message_id uuid [note: '현재 응답 대기 중인 질문']
+  report_required boolean [not null, default: false, note: '연결 안내 또는 장애 대응 시작 시 true 유지']
+  needs_admin_review boolean [not null, default: false]
+  started_at timestamptz [not null, default: `now()`]
+  ended_at timestamptz
+  indexes {
+    (user_id, started_at)
+    (inquiry_type, started_at)
+    (resolution_status, started_at)
+    (fault_category, started_at)
+  }
+}
+
+// 3. 채팅 메시지
+Table messages {
+  message_id uuid [pk, not null, default: `gen_random_uuid()`]
+  session_id uuid [not null]
+  client_message_id uuid [note: 'Frontend 생성. 사용자 메시지 중복 처리 방지']
+  seq_no integer [not null]
+  role varchar(20) [not null, note: 'user / assistant']
+  message_type varchar(20) [not null, default: 'text', note: 'text / question / choice / result']
+  content text [not null]
+  options_json jsonb [note: '질문별 선택지 ID 및 표시 문구']
+  reply_to_message_id uuid [note: '응답 대상 메시지']
+  selected_option_id varchar(100)
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (session_id, seq_no) [unique]
+    (session_id, client_message_id) [unique]
+    (session_id, message_id) [unique]
+  }
+}
+
+// 4. AI 요청 상태
+Table ai_requests {
+  request_id uuid [pk, not null, default: `gen_random_uuid()`]
+  session_id uuid [not null]
+  input_message_id uuid [not null, unique]
+  output_message_id uuid [unique]
+  status varchar(20) [not null, default: 'queued', note: 'queued / running / completed / failed / cancelled']
+  route varchar(30) [note: 'guide / faq / knowledge_rag / agentic_diagnosis / rule_based / fallback']
+  model_name varchar(100)
+  engine_version varchar(50)
+  attempt_count integer [not null, default: 0]
+  latency_ms integer
+  retrieval_ms integer
+  generation_ms integer
+  error_code varchar(100)
+  created_at timestamptz [not null, default: `now()`]
+  started_at timestamptz
+  finished_at timestamptz
+  lease_expires_at timestamptz [note: '작업 만료 및 복구 기준']
+  indexes {
+    (session_id, status)
+    (status, created_at)
+  }
+  Note: '물리 SQL에서 queued/running 요청에 대한 세션별 partial unique index 필요. 재시도 결과는 attempt_count 검증 후 반영.'
+}
+
+// 5. 장애진단 상태
+Table diagnosis_states {
+  session_id uuid [pk, not null]
+  status varchar(20) [not null, default: 'diagnosing', note: 'diagnosing / suspected / handoff / resolved / finished']
+  state_json jsonb [not null, default: `'{}'::jsonb`, note: '증상, 관찰 정보, 사용자 보고 ID 매핑, 원인 후보, 미확인 사항, 진단 이력, 엔진 복원 상태']
+  version integer [not null, default: 1]
+  schema_version integer [not null, default: 1]
+  engine_name varchar(100) [not null]
+  engine_version varchar(50) [not null]
+  termination_reason varchar(100)
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+// 6. 보고서
+Table reports {
+  report_id uuid [pk, not null, default: `gen_random_uuid()`]
+  session_id uuid [not null, unique]
+  status varchar(20) [not null, default: 'queued', note: 'queued / running / completed / failed']
+  summary text
+  report_json jsonb [note: '최초 증상, 확인 결과, 추정 원인, 근거, 출처, 해결 여부, 추가 점검 사항']
+  schema_version integer [not null, default: 1]
+  generation_method varchar(30) [note: 'template / llm / hybrid']
+  model_name varchar(100)
+  attempt_count integer [not null, default: 0]
+  error_code varchar(100)
+  created_at timestamptz [not null, default: `now()`]
+  started_at timestamptz
+  updated_at timestamptz [not null, default: `now()`]
+  generated_at timestamptz
+  indexes {
+    (status, created_at)
+  }
+  Note: '일반 기술 문의만 수행한 세션은 생성 제외. 진단 상태가 없는 FAQ 및 연결 안내 세션도 생성 가능.'
+}
+
+// 7. FAQ
+Table faqs {
+  faq_id uuid [pk, not null, default: `gen_random_uuid()`]
+  category varchar(100) [not null]
+  question text [not null]
+  answer text [not null]
+  aliases_json jsonb [not null, default: `'[]'::jsonb`]
+  conditions_json jsonb [not null, default: `'{}'::jsonb`]
+  source_ref text [not null]
+  version integer [not null, default: 1]
+  approval_status varchar(20) [not null, default: 'draft', note: 'draft / approved / rejected']
+  is_active boolean [not null, default: false]
+  created_by uuid [not null]
+  approved_by uuid
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  indexes {
+    (approval_status, is_active, category)
+  }
+  Note: '승인된 활성 FAQ만 검색 및 답변에 사용. 수정 시 재승인. PostgreSQL이 FAQ 기준 저장소.'
+}
+
+// 8. 답변 참조 근거
+Table message_references {
+  reference_id uuid [pk, not null, default: `gen_random_uuid()`]
+  message_id uuid [not null]
+  faq_id uuid [note: 'FAQ 참조인 경우 사용']
+  external_chunk_id text [note: '외부 Knowledge DB의 Chunk ID. SQL FK 아님']
+  source_type varchar(20) [not null, note: 'Company / Microsoft / RFC / FAQ']
+  source_version text [not null, note: 'FAQ 버전 또는 Knowledge DB 빌드 버전']
+  title text [not null]
+  section text
+  source_locator text
+  excerpt text [not null, note: '실제 참조 근거 스냅샷']
+  indexes {
+    message_id
+    faq_id
+  }
+  Note: '실제 답변에서 인용한 근거만 저장. 검색 후보 전체는 진단 이력에서 별도 관리. FAQ와 외부 Chunk 참조는 상호 배타적.'
+}
+
+// 관계 (PK/FK)
+Ref: users.user_id < chat_sessions.user_id
+Ref: chat_sessions.session_id < messages.session_id
+Ref: chat_sessions.session_id < ai_requests.session_id
+Ref: chat_sessions.session_id - diagnosis_states.session_id
+Ref: chat_sessions.session_id - reports.session_id
+
+// 동일 세션의 메시지만 연결하도록 복합 FK 적용
+Ref: messages.(session_id, message_id) < messages.(session_id, reply_to_message_id)
+Ref: messages.(session_id, message_id) < chat_sessions.(session_id, pending_question_message_id)
+Ref: messages.(session_id, message_id) - ai_requests.(session_id, input_message_id)
+Ref: messages.(session_id, message_id) - ai_requests.(session_id, output_message_id)
+
+Ref: messages.message_id < message_references.message_id
+Ref: faqs.faq_id < message_references.faq_id
+Ref: users.user_id < faqs.created_by
+Ref: users.user_id < faqs.approved_by
